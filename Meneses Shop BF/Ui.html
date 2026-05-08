@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./Index.css">
+</head>
+<body>
+
+    <!-- Particles background -->
+    <div id="particles"></div>
+
+    <!-- Navbar -->
+    <div id="navbar">
+        <div class="nav-logo">
+            <span class="logo-icon">⚓</span>
+            <span class="store-title">BLOX FRUITS SHOP</span>
+            <span class="logo-icon">⚓</span>
+        </div>
+        <input type="text" id="search-input" placeholder="🔍 Search Devil Fruits..." oninput="filterProducts()" />
+        <button id="cart-toggle" onclick="toggleCart()">
+            🎒 Bag
+            <span id="cart-badge"></span>
+        </button>
+    </div>
+
+    <!-- Hero Banner -->
+    <div id="hero-banner">
+        <div class="hero-text">
+            <h1 class="hero-title">DEVIL FRUIT MARKET</h1>
+            <p class="hero-sub">Rare fruits. Legendary power. Unmatched glory.</p>
+        </div>
+        <div class="hero-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+    </div>
+
+    <!-- Products -->
+    <div id="products-parent"></div>
+
+    <!-- Cart Panel -->
+    <div id="cart-panel">
+        <div id="cart-header">
+            <span>🎒 Your Bag</span>
+            <button id="clear-cart-btn" onclick="clearCart()">Clear All</button>
+        </div>
+        <div id="cart-empty-msg">🏴‍☠️ Your bag is empty, Pirate!</div>
+        <div id="cart-items"></div>
+        <div id="cart-footer">
+            <div class="total-row">
+                <span>Total Beli</span>
+                <span class="total-amount" id="cart-total">$0</span>
+            </div>
+            <button id="checkout-btn" onclick="checkout()">⚔️ Checkout →</button>
+        </div>
+    </div>
+
+    <script type="module" src="./Cartilya.js"></script>
+    <script type="module" src="./Product.js"></script>
+
+    <script>
+// Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            p.style.animationDuration = (6 + Math.random() * 8) + 's';
+            p.style.width = p.style.height = (4 + Math.random() * 8) + 'px';
+            p.style.opacity = 0.3 + Math.random() * 0.5;
+            particlesContainer.appendChild(p);
+        }
+        function filterProducts() {
+            const query = document.getElementById("search-input").value.toLowerCase();
+            document.querySelectorAll(".product-container").forEach((card) => {
+                const name = card.querySelector(".product-name").textContent.toLowerCase();
+                card.style.display = name.includes(query) ? "flex" : "none";
+            });
+        }
+
+        function toggleCart() {
+            document.getElementById("cart-panel").classList.toggle("open");
+        }
+
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem("bloxfruits_cart") || "[]");
+            if (cart.length === 0) return;
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            alert(`⚓ Order Placed, Pirate!\n\nTotal: $${total.toLocaleString()} Beli\n\nYou're one step closer to becoming King of the Pirates!`);
+            window.clearCart();
+        }
+    </script>
+
+    <footer>
+        <div class="footer-section">
+            <p class="footer-label">⚓ Built With</p>
+            <p class="footer-tech">Vanilla HTML &amp; Vanilla JS</p>
+        </div>
+        <div class="footer-section">
+            <p class="footer-label">🗺️ Navigate</p>
+            <a class="footer-link" href="#">Home ↗</a>
+            <a class="footer-link" href="#">Market ↗</a>
+            <a class="footer-link" href="#">Orders ↗</a>
+        </div>
+        <div class="footer-section">
+            <p class="footer-label">🏴‍☠️ Crew Links</p>
+            <div class="footer-socials">
+                <a href="#">💬</a>
+                <a href="#">📸</a>
+                <a href="#">🎮</a>
+                <a href="#">🐱</a>
+            </div>
+        </div>
+        <div class="footer-section footer-motto">
+            <p class="motto-text">"The sea is vast, but power is rarer."</p>
+        </div>
+    </footer>
+</body>
+</html>
